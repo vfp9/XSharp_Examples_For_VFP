@@ -61,12 +61,12 @@ Function YieldAllUses() As Void
         ? lnValue
     Endfor
     
-    // 下面类实例化的方法是 X# 3.1 新增的语法，允许在类中定义迭代器方法。
+    // 下面类实例化的方法是 X# 新增的语法，允许在类中定义迭代器方法。
     // 它是正确的，屏蔽是为了使用更贴合 VFP 的语法风格。
     // examples = YieldExamples{}
     // 下面的代码是使用更贴合 VFP 的语法风格的示例。
     examples = CreateObject("YieldExamples")
-    // 其实，我更喜欢使用类实例化的方式，避免使用 CreateObject()，但为了演示 X# 3.1 对 VFP 的兼容度，这里使用了 CreateObject() 的示例。
+    // 其实，我更喜欢使用类实例化的方式，避免使用 CreateObject()，但为了演示 X# 对 VFP 的兼容度，这里使用了 CreateObject() 的示例。
 
     ? [类 METHOD 迭代器]
     For Each lnValue In examples.GetValues(3)
