@@ -21,6 +21,9 @@ Function Start As Void
         ? s
     Endfor
     
+    *!* 还可参见 LINQ/LINQ.prg 中的 LINQ 查询示例，使用 VAR 关键字声明变量,
+    *!* 以及 Using/Using.prg 中的 Using Static 示例，使用 VAR 关键字声明变量。
+
     Wait
 
     Return
