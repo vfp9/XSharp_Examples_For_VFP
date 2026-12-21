@@ -60,8 +60,13 @@ Function YieldAllUses() As Void
     For Each lnValue In ProcedureValues(3)
         ? lnValue
     Endfor
-
-    examples = YieldExamples{}
+    
+    // 下面类实例化的方法是 X# 3.1 新增的语法，允许在类中定义迭代器方法。
+    // 它是正确的，屏蔽是为了使用更贴合 VFP 的语法风格。
+    // examples = YieldExamples{}
+    // 下面的代码是使用更贴合 VFP 的语法风格的示例。
+    examples = CreateObject("YieldExamples")
+    // 其实，我更喜欢使用类实例化的方式，避免使用 CreateObject()，但为了演示 X# 3.1 对 VFP 的兼容度，这里使用了 CreateObject() 的示例。
 
     ? [类 METHOD 迭代器]
     For Each lnValue In examples.GetValues(3)
@@ -162,7 +167,7 @@ Function NestedContexts(nMax As Int) As IEnumerable<Int>
     Local values As IEnumerable<Int>
     Local text As String
 
-    lockObject := Object{}
+    lockObject = Object{}
     values = GetEvens(nMax)
     text = [迭代器上下文]
 
