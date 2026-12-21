@@ -115,6 +115,7 @@
     <Compile Include="Yield.prg">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="YieldAllUses.prg" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
