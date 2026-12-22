@@ -1,48 +1,48 @@
-/*
-堆栈示例 - 作者：Robert van der Hulst
-此示例展示了现在可以使用 X# 创建泛型类！
-注意：请使用 /AZ 选项进行编译。
-*/
 Using System.Collections.Generic
 Using Static System.Console
 
+/// <summary>
+/// 堆栈示例 - 作者：Robert van der Hulst
+/// 此示例展示了现在可以使用 X# 创建泛型类！
+/// 注意：请使用 /AZ 选项进行编译。
+/// </summary>
 Function Start As Void
-    Local oStack As Stack<Int>                    
+    Local oStack As Stack<Int>
     Local i      As Long
-    
+
     Try
-        oStack := Stack<Int>{25}
-        
+        oStack = Stack<Int>{25}
+
         WriteLine("已创建包含 {0} 个项的栈", oStack.Capacity)
         WriteLine("正在压入 10 个项")
-        
+
         For i = 1 To 10
             oStack.Push(i)
         Endfor
-        
+
         WriteLine("正在从栈中弹出元素直到栈为空")
         i = 0
-        
+
         Do While oStack.Size > 0
             i += 1
             WriteLine(oStack.Pop())
         Enddo
-                
+
         WriteLine("已从栈中弹出 {0} 个项",i)
         WriteLine("键入 Enter")
         ReadLine()
-        WriteLine("下一行会从空栈中弹出，并引发异常。")	
+        WriteLine("下一行会从空栈中弹出，并引发异常。")
         ReadLine()
         WriteLine(oStack.Pop())
     Catch e As Exception
         WriteLine("捕获到异常：{0}", e.Message)
     End Try
-    
+
     WriteLine("键入 Enter 退出")
     ReadLine()
-    Return                             
-    
-    
+    Return
+
+
 /// <summary>
 /// 固定容量的后进先出（LIFO）泛型堆栈。
 /// <para>T 只能是值类型，例如 Int、Long 和其他结构。</para>
@@ -69,9 +69,16 @@ Class Stack<T>  Where T Is Struct
     /// Self(100) 调用下面的带容量参数构造函数，由它统一初始化容量、数组和元素数量。
     /// 若要更改无参构造函数创建的堆栈容量，只需修改此处的 100。
     /// </summary>
+    /// <remarks>
+    /// 启用 /vo5 时，无参数构造函数会采用旧式规则：调用时可以传入参数，
+    /// 方法内部也可以检查和读取这些参数（类似 VFP 中用 PCOUNT() 检查参数个数）。
+    /// 因此，X# 不允许它与下面的带参数构造函数同时作为重载，否则会报 XS9126。
+    /// 这是为了兼容 Visual Objects/Clipper 的规则，不是 VFP 方言必须启用的选项。
+    /// </remarks>
     Constructor()
         Self(100)
     End Constructor
+
 
     /// <summary>使用指定容量创建堆栈并初始化内部数组。</summary>
     /// <param name="nCapacity">栈的最大容量；正数时数组中可容纳相同数量的元素。</param>
@@ -92,10 +99,10 @@ Class Stack<T>  Where T Is Struct
         If _Size >= _Capacity
             Throw StackOverFlowException{}
         Endif
-        
+
         _Items[_Size] := item
         _Size++
-        
+
         Return
     End Method
 
@@ -108,7 +115,7 @@ Class Stack<T>  Where T Is Struct
     /// <exception cref="Exception">当调用 Pop 时栈为空时抛出，并将栈内元素数量重置为 0。</exception>
     Public Method Pop( ) As T
         _Size--
-        
+
         If _Size >= 0
             Return _Items[_Size]
         Else
