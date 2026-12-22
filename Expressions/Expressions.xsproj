@@ -14,18 +14,18 @@
     <Nologo>true</Nologo>
     <GenerateFullPaths>false</GenerateFullPaths>
     <Allowdot>true</Allowdot>
-    <NamedArgs>true</NamedArgs>
+    <NamedArgs>false</NamedArgs>
     <AZ>false</AZ>
     <CS>false</CS>
-    <INS>false</INS>
-    <InitLocals>false</InitLocals>
-    <LB>false</LB>
-    <MemVar>false</MemVar>
+    <INS>true</INS>
+    <InitLocals>true</InitLocals>
+    <LB>true</LB>
+    <MemVar>true</MemVar>
     <NoStandardDefs>false</NoStandardDefs>
     <NS>false</NS>
     <OVF>false</OVF>
-    <Undeclared>false</Undeclared>
-    <Unsafe>false</Unsafe>
+    <Undeclared>true</Undeclared>
+    <Unsafe>true</Unsafe>
     <EnforceSelf>false</EnforceSelf>
     <EnforceOverride>false</EnforceOverride>
     <AllowOldStyleAssignments>true</AllowOldStyleAssignments>
@@ -42,6 +42,22 @@
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <NoWin32Manifest>false</NoWin32Manifest>
     <VulcanCompatibleResources>false</VulcanCompatibleResources>
+    <Vo1>false</Vo1>
+    <Vo2>true</Vo2>
+    <Vo3>true</Vo3>
+    <Vo4>true</Vo4>
+    <Vo5>true</Vo5>
+    <Vo6>true</Vo6>
+    <Vo7>true</Vo7>
+    <Vo8>false</Vo8>
+    <Vo10>true</Vo10>
+    <Vo11>false</Vo11>
+    <Vo12>false</Vo12>
+    <Vo13>true</Vo13>
+    <Vo14>true</Vo14>
+    <Vo16>true</Vo16>
+    <Vo17>false</Vo17>
+    <Xpp1>false</Xpp1>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'" Label="Configuration">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -52,6 +68,16 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <AssemblyOriginatorKeyFile />
+    <CommandLineOption />
+    <NoWarn>XS9073</NoWarn>
+    <DocumentationFile />
+    <PPO>false</PPO>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <SignAssembly>false</SignAssembly>
+    <DelaySign>false</DelaySign>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <WarningsAsErrors />
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'" Label="Configuration">
     <PlatformTarget>AnyCPU</PlatformTarget>

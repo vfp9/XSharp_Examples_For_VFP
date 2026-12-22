@@ -16,7 +16,7 @@
     <StartupObject />
     <TargetFrameworkProfile />
     <Allowdot>true</Allowdot>
-    <NamedArgs>true</NamedArgs>
+    <NamedArgs>false</NamedArgs>
     <Dialect>FoxPro</Dialect>
     <AllowOldStyleAssignments>true</AllowOldStyleAssignments>
     <Vo15>true</Vo15>
@@ -24,27 +24,43 @@
     <Fox1>true</Fox1>
     <Fox2>true</Fox2>
     <Fox3>true</Fox3>
-    <InitLocals>false</InitLocals>
+    <InitLocals>true</InitLocals>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <NoWin32Manifest>false</NoWin32Manifest>
     <VulcanCompatibleResources>false</VulcanCompatibleResources>
     <CS>false</CS>
-    <INS>false</INS>
-    <LB>false</LB>
-    <MemVar>false</MemVar>
+    <INS>true</INS>
+    <LB>true</LB>
+    <MemVar>true</MemVar>
     <NoStandardDefs>false</NoStandardDefs>
     <NS>false</NS>
     <OVF>false</OVF>
-    <Undeclared>false</Undeclared>
-    <Unsafe>false</Unsafe>
+    <Undeclared>true</Undeclared>
+    <Unsafe>true</Unsafe>
     <EnforceSelf>false</EnforceSelf>
     <EnforceOverride>false</EnforceOverride>
     <ModernSyntax>false</ModernSyntax>
     <IncludePaths />
     <StandardDefs />
+    <Vo1>false</Vo1>
+    <Vo2>true</Vo2>
+    <Vo3>true</Vo3>
+    <Vo4>true</Vo4>
+    <Vo5>true</Vo5>
+    <Vo6>true</Vo6>
+    <Vo7>true</Vo7>
+    <Vo8>false</Vo8>
+    <Vo10>true</Vo10>
+    <Vo11>false</Vo11>
+    <Vo12>false</Vo12>
+    <Vo13>true</Vo13>
+    <Vo14>true</Vo14>
+    <Vo16>true</Vo16>
+    <Vo17>false</Vo17>
+    <Xpp1>false</Xpp1>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
-    <AZ>false</AZ>
+    <AZ>true</AZ>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
@@ -53,6 +69,16 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <AssemblyOriginatorKeyFile />
+    <CommandLineOption />
+    <NoWarn>XS9073</NoWarn>
+    <DocumentationFile />
+    <PPO>false</PPO>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <SignAssembly>false</SignAssembly>
+    <DelaySign>false</DelaySign>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <WarningsAsErrors />
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'" Label="Configuration">
     <PlatformTarget>AnyCPU</PlatformTarget>
