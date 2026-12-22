@@ -45,9 +45,14 @@ Class Test Implements IDisposable
     End Method
 
     /// <summary>
-    /// 释放资源的方法。
-    /// 类似于 VFP 中的 destroy 方法。
+    /// 释放资源的方法。类似于 VFP 中的 destroy 方法。
+    /// 实现 <see cref="IDisposable.Dispose"/>。本项目需要关闭 /vo5，
+    /// 否则该零参数方法会默认采用 CLIPPER 调用约定，与接口方法不一致并触发 XS9067。
     /// </summary>
+    /// <remarks>
+    /// 关闭 /vo5 与 FoxPro 方言控制台项目的默认编译设置不同。若启用该选项，
+    /// 请为此方法显式指定 STRICT 调用约定；修改项目选项前也应确认其他代码不依赖 VO5 兼容行为。
+    /// </remarks>    
     Method Dispose() As Void
         Console.WriteLine("Test.Dispose()")
     End Method
