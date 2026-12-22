@@ -1,4 +1,4 @@
-Using System.Collections.Generic    
+Using System.Collections.Generic
 Using System.Linq
 
 /// <summary>
@@ -20,25 +20,32 @@ Function Start As Void
                Join C In oC On D.Country Equals C.Name   ;
                Orderby D.LastName  ;
                SELECT Class {D.Name, D.Country, C.Region}	// 匿名类！
-    
+
     *!* oAll 的类型为 WhereSelectEnumerableIterator<<>f__AnonymousType0<Developer,Country>>。
     *!* 我们更倾向于使用 VAR 关键字！
-    
+
+    *!* 此外，在 FoxPro 方言中，下面的范围变量名与 Developer 类型名相同时会触发 XS0120；
+    *!* Core 方言中同一查询可以编译。改用 D 是当前可编译的临时规避方式。
+    *!* Var oGreek = From Developer In oDev ;
+    *!*              Where Developer.Country == "希腊" ;
+    *!*              Orderby Developer.LastName Descending ;
+    *!*              SELECT Developer
+    *!* https://github.com/X-Sharp/XSharpPublic/issues/2313
     Var oGreek = From D In oDev ;
                  Where D.Country == "希腊" ;
                  Orderby D.LastName Descending ;
-                 SELECT D 						
-    
+                 SELECT D
+
     *!* oGreek 的类型为 IOrderedEnumerable<Developer>。
     *!* 我们更倾向于使用 VAR 关键字！
-    
+
     Var oCount = From D In oDev ;
                  Group D By D.Country Into NewGroup ;
-                 Orderby NewGroup.Key Select NewGroup      
-    
+                 Orderby NewGroup.Key Select NewGroup
+
     *!* oCount 的类型为 IOrderedEnumerable<IGrouping<string,Developer>>。
     *!* 我们更倾向于使用 VAR 关键字！
-    
+
     ? "X# does LINQ!"
     ?
     ?
@@ -46,27 +53,27 @@ Function Start As Void
     ?
     For Each Var oDeveloper In oAll
         ? String.Format("{0}, {1}, {2}", oDeveloper.Name, oDeveloper.Country, oDeveloper.Region)
-    Endfor                                  
-    
-    ?    
+    Endfor
+
+    ?
     ? "希腊 X# 开发者（按姓氏降序）："
     ?
     For Each oDeveloper As Developer In oGreek
         ? oDeveloper.Name
-    Endfor                         
-    
-    ?    
+    Endfor
+
+    ?
     ? "按国家分组的开发者："
     ?
-    
+
     For Each Var Country In oCount
         ? String.Format("{0} {1} 个开发者", Country.Key, Country.Count())
-        
+
         For Each Var oDeveloper In Country
             ? String.Format("  {0}", oDeveloper.Name)
         Endfor
     Endfor
-    
+
     ?
     Wait
 End Function
@@ -75,7 +82,7 @@ End Function
 /// 创建并返回用于 LINQ 示例的开发人员列表。
 /// </summary>
 /// <returns>包含开发人员姓名和国家信息的列表。</returns>
-Function GetDevelopers As IList<Developer>        
+Function GetDevelopers As IList<Developer>
     *!* 此函数使用集合初始化器初始化开发人员列表，
     *!* 并使用对象初始化器初始化 Developer 对象。
     Var oList = List<Developer>{}{ ;
@@ -100,14 +107,14 @@ Function GetCountries As IList<Country>
                                     Country{} {Name = "希腊", 	Region = "欧洲东南部"},;
                                     Country{} {Name = "法国", 	Region = "西欧"},;
                                     Country{} {Name = "荷兰", 	Region = "西北欧"} ;
-                                }                            
-    Return oList			
+                                }
+    Return oList
 End Function
 
 /// <summary>
 /// 表示参加 LINQ 示例的开发人员及其个人和所属国家信息。
 /// </summary>
-Class Developer	                
+Class Developer
     /// <summary>开发人员的姓名，由名字和姓氏组合而成。</summary>
     Property Name 		As String Get FirstName + " " + LastName
     /// <summary>开发人员的名字。</summary>
