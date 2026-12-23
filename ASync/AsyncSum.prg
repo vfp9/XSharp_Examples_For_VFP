@@ -10,6 +10,7 @@
 // 每个区间使用等差数列公式计算，而不是实际执行一百亿次循环；
 // 这样既能显示分块进度，又能让示例在短时间内完成。
 
+
 USING System
 USING System.Threading.Tasks
 
