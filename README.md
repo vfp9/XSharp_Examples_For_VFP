@@ -29,8 +29,8 @@
 
 ## 开发环境
 
-- Visual Studio 或具有 X# 项目支持的 Visual Studio 版本
-- X# 3.1 或兼容版本及对应的 Visual Studio 扩展
+- 具有 X# 项目支持的 Visual Studio 版本
+- X# 3.1 及对应的 Visual Studio 扩展
 - .NET Framework 4.7
 - NuGet 支持，以还原仓库引用的 XSharp 包
 
